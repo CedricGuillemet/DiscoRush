@@ -31,11 +31,11 @@ npm run dev
 
 `build` type-checks and writes the offline game to `dist`. `dev` watches TypeScript, CSS and the GLB at `http://127.0.0.1:5173`; refresh after changes. Restart it after editing `index.html`. Stop with Ctrl+C. `npm test` exercises the match simulation without a GPU.
 
-## Beachside character
+## Characters
 
-Pip and Koa use the same `assets\Beachside.glb` with independent skeletons. Look for the mint and coral rings and dash trails to tell them apart. The 15-joint skin has a T-pose bind and preserves the supplied base color, normal and metallic/roughness maps. The game poses the joints at runtime; the GLB has no baked animation clips. The build embeds it in `game.js`, so playing or rebuilding doesn't need Blender or the Downloads folder.
+Pip and Koa use the same `assets\droid1-hair.glb` with independent skeletons. Look for the mint and coral rings and dash trails to tell them apart. The rig uses Mixamo bone names plus three hair strands (`Hair_L`, `Hair_R`, `Hair_Back`, three bones each) under the head. The game poses the body at runtime and ignores animation clips in the GLB. The hair bones are driven by point springs in `src\hair.ts`: one particle per bone tail, solved from root to tip in world space so head and body motion swing the strands. Each particle has inertia, damping, light gravity and a strong pull back to its authored shape, keeps its bone length, can't swing more than about 29° from its rest direction and is pushed out of a sphere around the head. On the title screen, the character dances (bounce, sway and a hop every few seconds), with a light breeze, so the hair moves visibly. The build embeds the GLB in `game.js`, so playing or rebuilding doesn't need Blender.
 
-To regenerate the skinned GLB from the original T-pose, run this optional step from the project folder with Blender 5.3, then rebuild:
+`assets\Beachside.glb` is the earlier 15-joint character. To regenerate it from the original T-pose, run this optional step from the project folder with Blender 5.3, then rebuild:
 
 ```powershell
 & 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 -P .\tools\skin.py -- "$HOME\Downloads\Meshy_AI_Beachside_Android_Adventure_20261214_texture-cleaned.glb"
@@ -43,7 +43,7 @@ To regenerate the skinned GLB from the original T-pose, run this optional step f
 
 The script is fitted to this specific mesh. It welds the seams, reduces the triangle count, and writes joints, inverse bind matrices and normalized weights into `assets\Beachside.glb`. It does not modify the original.
 
-`assets\droid1.glb` and `assets\droid1.fbx` hold the full-resolution character with a 28-bone humanoid rig using Mixamo bone names (`mixamorig:*`), for animating in Mixamo. The game doesn't load them yet.
+`assets\droid1.glb` and `assets\droid1.fbx` hold the full-resolution character with a humanoid rig using Mixamo bone names (`mixamorig:*`) plus the nine hair bones, for animating in Mixamo or Blender. The game uses `droid1-hair.glb`.
 
 ## Palm and rocks asset
 

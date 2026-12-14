@@ -165,7 +165,8 @@ export async function createView(s: Studio) {
     const size = title ? 1.33 : 1;
     puck.scaling.set(size, size, size);
     if (title) {
-      puck.position.set(0.08, 1.91 + 0.013 * Math.sin(t * 2.9), 10.015);
+      const [px, py, pz] = actors[0].palm;
+      puck.position.set(px, py + 0.09, pz);
       puck.rotation.set(-0.36, 1.8 * t, -0.14);
     } else if (g.holder !== null) {
       const p = g.players[g.holder];

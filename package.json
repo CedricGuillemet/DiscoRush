@@ -1,0 +1,20 @@
+{
+  "name": "disc-rush",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "node build.mjs --dev",
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/lite": "1.45.0"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.52",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

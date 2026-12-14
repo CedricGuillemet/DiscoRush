@@ -43,6 +43,16 @@ To regenerate the skinned GLB from the original T-pose, run this optional step f
 
 The script is fitted to this specific mesh. It welds the seams, reduces the triangle count, and writes joints, inverse bind matrices and normalized weights into `assets\Beachside.glb`. It does not modify the original.
 
+`assets\droid1.glb` and `assets\droid1.fbx` hold the full-resolution character with a 28-bone humanoid rig using Mixamo bone names (`mixamorig:*`), for animating in Mixamo. The game doesn't load them yet.
+
+## Palm and rocks asset
+
+`assets\palm_rocks.glb` and `assets\palm_rocks.fbx` contain a low-poly cartoon palm tree with coconuts and five rocks (about 1.5k triangles). Their PBR materials use base color, normal and ORM maps (R = occlusion, G = roughness, B = metallic). The fronds are alpha-masked, double-sided cards. The textures are also in `assets\palm_rocks_textures`. The game doesn't load this asset yet. Regenerate everything, including `palm_rocks.blend`, with:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup -P .\tools\palm_rocks.py
+```
+
 ## Project map
 
 - `src/match.ts`: 120 Hz simulation, automatic catches, CPU prediction, scoring and sets.
